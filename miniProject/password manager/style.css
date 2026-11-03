@@ -1,0 +1,224 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #635bff;
+  --dark: #171b35;
+  --background: #f5f6fc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  font-family: 'Inter', sans-serif;
+  color: var(--dark);
+  min-height: 100vh;
+}
+
+.navbar {
+  background: #171b35;
+  padding: 17px 0;
+}
+
+.navbar-brand {
+  font-size: 22px;
+  letter-spacing: -.5px;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.hero h1 {
+  font-size: clamp(27px, 5vw, 38px);
+  letter-spacing: -1.5px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background: #5149e8;
+  border-color: #5149e8;
+}
+
+.vault-card,
+.stat-card,
+.password-card {
+  border: 1px solid #eaebf3;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(25, 30, 70, .035);
+}
+
+.form-control {
+  padding: 12px 14px;
+  border-radius: 9px;
+  border-color: #e3e5ee;
+  font-size: 14px;
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 91, 255, .12);
+}
+
+.input-group .form-control {
+  border-radius: 9px 0 0 9px;
+}
+
+.input-group .btn {
+  border-radius: 0 9px 9px 0;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#formCard {
+  display: none;
+}
+
+#formCard.active {
+  display: block;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #635bff;
+  background: #efedff;
+  font-size: 22px;
+}
+
+.stat-icon.green {
+  color: #16a36a;
+  background: #e7f8ef;
+}
+
+.search-box {
+  position: relative;
+  width: min(100%, 300px);
+}
+
+.search-box i {
+  position: absolute;
+  left: 13px;
+  top: 13px;
+  color: #8b90a4;
+}
+
+.search-box input {
+  width: 100%;
+  padding-left: 38px;
+  background: white;
+}
+
+.password-card {
+  height: 100%;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.password-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 25px rgba(25, 30, 70, .08);
+}
+
+.website-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: #efedff;
+  color: var(--primary);
+  border-radius: 12px;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.website-url {
+  color: #888da0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.credential-label {
+  color: #8b90a4;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+  font-weight: 700;
+}
+
+.credential-value {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  color: #353950;
+}
+
+.password-value {
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.action-btn {
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+.empty-state {
+  background: white;
+  border: 1px dashed #d9dbea;
+  border-radius: 15px;
+  padding: 55px 15px;
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+.empty-state i {
+  font-size: 45px;
+  color: #aaa8e9;
+}
+
+footer {
+  line-height: 1.8;
+}
+
+@media (max-width: 575px) {
+  main.container {
+    padding-top: 30px !important;
+  }
+
+  .hero {
+    align-items: flex-start;
+  }
+
+  .hero button {
+    width: 100%;
+  }
+
+  .vault-card .card-body {
+    padding: 20px !important;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .password-card .card-body {
+    padding: 17px;
+  }
+}
