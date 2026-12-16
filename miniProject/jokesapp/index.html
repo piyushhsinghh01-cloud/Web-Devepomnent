@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jokester - Daily Dose of Laughs</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #10111b;
+    color: #f7f5ff;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #29283a;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #b7f36b;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.85;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 15px 35px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #b7f36b;
+}
+
+.hero p {
+    color: #aaa9bc;
+}
+
+.tag {
+    display: inline-block;
+    background: #27283a;
+    color: #b7f36b;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+.joke-box {
+    background: linear-gradient(140deg, #242338, #1c1b2b);
+    border: 1px solid #39364e;
+    border-radius: 20px;
+    padding: 35px;
+    margin: 20px 0 40px;
+}
+
+.joke-box h3 {
+    color: #b7f36b;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.emoji {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+#joke {
+    font-size: 25px;
+    line-height: 1.5;
+    min-height: 100px;
+}
+
+.primary {
+    background: #b7f36b;
+    color: #161a11;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    margin: 10px 5px 0 0;
+}
+
+.secondary {
+    background: #29283b;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 10px;
+    margin: 10px 5px 0 0;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.categories button {
+    background: #29283b;
+    color: white;
+    border: 1px solid #39364e;
+    padding: 12px 17px;
+    border-radius: 30px;
+}
+
+.categories button.active {
+    background: #b7f36b;
+    color: #161a11;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    background: #222132;
+    color: white;
+    border: 1px solid #39364e;
+    border-radius: 10px;
+    outline: none;
+    margin-bottom: 20px;
+}
+
+.results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.card {
+    background: #222132;
+    border: 1px solid #39364e;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.card small {
+    color: #b7f36b;
+}
+
+.card p {
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+.add-box {
+    background: #222132;
+    border: 1px solid #39364e;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.add-box p {
+    color: #aaa9bc;
+    margin: 10px 0 20px;
+}
+
+footer {
+    border-top: 1px solid #29283a;
+    text-align: center;
+    padding: 30px;
+    color: #aaa9bc;
+}
+
+footer span {
+    color: #b7f36b;
+}
+
+@media(max-width:600px) {
+    .joke-box {
+        padding: 22px;
+    }
+
+    #joke {
+        font-size: 21px;
+    }
+
+    header {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">jokester<span>.</span></div>
+    <button class="secondary" onclick="toggleTheme()">
+        ☀️ Theme
+    </button>
+</header>
+
+<section class="hero">
+    <div class="tag">✦ YOUR DAILY DOSE OF HAPPINESS</div>
+
+    <h1>Life is better<br>
+        with <span>laughter.</span>
+    </h1>
+
+    <p>Bad jokes. Good vibes. Endless laughs. 😂</p>
+</section>
+
+<div class="container">
+
+    <!-- RANDOM JOKE -->
+
+    <div class="joke-box">
+        <h3>✦ JOKE OF THE MOMENT</h3>
+
+        <div class="emoji">😂</div>
+
+        <h2 id="joke">
+            Why don't scientists trust atoms?
+            Because they make up everything!
+        </h2>
+
+        <button class="primary" onclick="nextJoke()">
+            Next Joke →
+        </button>
+
+        <button class="secondary" onclick="copyJoke()">
+            ▢ Copy Joke
+        </button>
+
+        <button class="secondary" onclick="likeJoke()">
+            ♥ <span id="likes">0</span>
+        </button>
+
+        <p id="message"></p>
+    </div>
+
+    <!-- CATEGORIES -->
+
+    <h2>Explore Categories</h2>
+
+    <div class="categories">
+        <button class="active" onclick="selectCategory('All',this)">
+            🎲 All
+        </button>
+
+        <button onclick="selectCategory('Programming',this)">
+            💻 Coding
+        </button>
+
+        <button onclick="selectCategory('Dad',this)">
+            👨 Dad Jokes
+        </button>
+
+        <button onclick="selectCategory('Animal',this)">
+            🐼 Animals
+        </button>
+
+        <button onclick="selectCategory('Food',this)">
+            🍕 Food
+        </button>
+    </div>
+
+    <!-- SEARCH -->
+
+    <h2>Find a Laugh 🔍</h2>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search jokes..."
+        oninput="renderJokes()"
+    >
+
+    <div class="results" id="results"></div>
+
+    <!-- ADD JOKE -->
+
+    <div class="add-box">
+        <h2>🤣 Got a joke of your own?</h2>
+
+        <p>Share your sense of humour with the world!</p>
+
+        <input
+            type="text"
+            id="customJoke"
+            placeholder="Write your funniest joke..."
+        >
+
+        <button class="primary" onclick="addJoke()">
+            Add Joke +
+        </button>
+
+        <p id="addMessage"></p>
+    </div>
+
+</div>
+
+<footer>
+    <h3>jokester<span>.</span></h3>
+    <p>Made with ❤️ and a little bit of humour.</p>
+    <p>© 2026 Jokester. Keep laughing!</p>
+</footer>
+
+<script>
+
+// JOKE DATABASE
+
+let jokes = [
+    {
+        category: "Programming",
+        question: "Why do programmers prefer dark mode?",
+        answer: "Because light attracts bugs!"
+    },
+    {
+        category: "Dad",
+        question: "Why did the bicycle fall over?",
+        answer: "Because it was two-tired!"
+    },
+    {
+        category: "Animal",
+        question: "What do you call a sleeping bull?",
+        answer: "A bulldozer!"
+    },
+    {
+        category: "Food",
+        question: "Why did the tomato blush?",
+        answer: "Because it saw the salad dressing!"
+    },
+    {
+        category: "Programming",
+        question: "Why was the JavaScript developer sad?",
+        answer: "Because he didn't know how to null his feelings!"
+    },
+    {
+        category: "Dad",
+        question: "What do you call cheese that isn't yours?",
+        answer: "Nacho cheese!"
+    },
+    {
+        category: "Animal",
+        question: "What do you call a bear with no teeth?",
+        answer: "A gummy bear!"
+    },
+    {
+        category: "Food",
+        question: "Why did the cookie go to the doctor?",
+        answer: "Because it was feeling crumby!"
+    },
+    {
+        category: "Programming",
+        question: "How many programmers does it take to change a bulb?",
+        answer: "None. That's a hardware problem!"
+    },
+    {
+        category: "Dad",
+        question: "What did one wall say to the other wall?",
+        answer: "I'll meet you at the corner!"
+    }
+];
+
+let currentCategory = "All";
+let likes = 0;
+
+// DISPLAY RANDOM JOKE
+
+function nextJoke() {
+
+    let available = jokes.filter(joke =>
+        currentCategory === "All" ||
+        joke.category === currentCategory
+    );
+
+    if (available.length === 0) return;
+
+    let random = Math.floor(
+        Math.random() * available.length
+    );
+
+    let joke = available[random];
+
+    document.getElementById("joke").innerText =
+        joke.question + " " + joke.answer;
+
+    document.getElementById("message").innerText = "";
+}
+
+// LIKE JOKE
+
+function likeJoke() {
+
+    likes++;
+
+    document.getElementById("likes").innerText = likes;
+}
+
+// COPY JOKE
+
+function copyJoke() {
+
+    let joke = document.getElementById("joke").innerText;
+
+    navigator.clipboard.writeText(joke)
+        .then(() => {
+            document.getElementById("message").innerText =
+                "✓ Joke copied!";
+        })
+        .catch(() => {
+            document.getElementById("message").innerText =
+                "Unable to copy. Please select the text.";
+        });
+}
+
+// SELECT CATEGORY
+
+function selectCategory(category, button) {
+
+    currentCategory = category;
+
+    document.querySelectorAll(".categories button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    renderJokes();
+    nextJoke();
+}
+
+// SEARCH AND DISPLAY JOKES
+
+function renderJokes() {
+
+    let search = document.getElementById("search")
+        .value.toLowerCase();
+
+    let results = document.getElementById("results");
+
+    results.innerHTML = "";
+
+    let filtered = jokes.filter(joke => {
+
+        let categoryMatch =
+            currentCategory === "All" ||
+            joke.category === currentCategory;
+
+        let searchMatch =
+            (joke.question + " " + joke.answer)
+            .toLowerCase()
+            .includes(search);
+
+        return categoryMatch && searchMatch;
+    });
+
+    if (filtered.length === 0) {
+        results.innerHTML =
+            "<p>No jokes found! Try another search 😂</p>";
+        return;
+    }
+
+    filtered.forEach(joke => {
+
+        let card = document.createElement("div");
+
+        card.className = "card";
+
+        let category = document.createElement("small");
+        category.innerText = "✦ " + joke.category;
+
+        let question = document.createElement("p");
+        question.innerText = joke.question;
+
+        let answer = document.createElement("p");
+        answer.innerText = joke.answer;
+
+        card.append(category, question, answer);
+
+        results.appendChild(card);
+    });
+}
+
+// ADD CUSTOM JOKE
+
+function addJoke() {
+
+    let input = document.getElementById("customJoke");
+
+    let value = input.value.trim();
+
+    if (value === "") {
+        document.getElementById("addMessage").innerText =
+            "Please write a joke first!";
+        return;
+    }
+
+    jokes.unshift({
+        category: "Community",
+        question: value,
+        answer: "😂"
+    });
+
+    input.value = "";
+
+    currentCategory = "All";
+
+    document.querySelectorAll(".categories button")
+        .forEach((btn, index) =>
+            btn.classList.toggle("active", index === 0)
+        );
+
+    document.getElementById("addMessage").innerText =
+        "Your joke has been added! 🎉";
+
+    renderJokes();
+}
+
+// DARK / LIGHT THEME
+
+function toggleTheme() {
+
+    let body = document.body;
+
+    if (body.style.background === "rgb(245, 243, 237)") {
+
+        body.style.background = "#10111b";
+        body.style.color = "#f7f5ff";
+
+    } else {
+
+        body.style.background = "#f5f3ed";
+        body.style.color = "#252333";
+
+    }
+}
+
+// INITIAL LOAD
+
+renderJokes();
+
+</script>
+
+</body>
+</html>
