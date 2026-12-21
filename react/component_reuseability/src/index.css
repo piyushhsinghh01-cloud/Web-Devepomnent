@@ -1,0 +1,37 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.products {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+  padding: 10px;
+}
+
+.card {
+  flex: 1;
+  border: 1px solid gray;
+  padding: 15px;
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.card h3,
+.card p {
+  margin: 5px 0;
+}
+
+.off {
+  color: green;
+}
